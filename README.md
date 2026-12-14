@@ -1,70 +1,90 @@
-# Neuro-Sync — 정신과 사전 진료 Handoff 시스템
+# Project - NeuroSync
 
-> AI 챔피언 대회 출품 · Korean PIPA + 의료법 + 자살예방법 기반 PoC/파일럿
+- **Period (publicly disclosable scope)**: 2026.03.26 – 2026.07.31
+- **Title**: Pre-clinical Mental Health Handoff and Hospital Routing System via Multi-Korean-LLM Orchestration
+- **Team**: AI Researchers & Engineers, AI Product Engineer, Full-stack Developer, Clinicians & Psychiatrists
 
-## 워크스페이스 분리
+## Role and Contributions
 
-본 프로젝트는 **Platform 팀**과 **AI Research 팀**이 분리된 워크스페이스에서 병행 작업한다.
-경계 정책은 [`docs/prd/PRD_neuro-sync.md` §0 Ownership Matrix](./docs/prd/PRD_neuro-sync.md)와 [`.github/CODEOWNERS`](./.github/CODEOWNERS)가 단일 소스.
+- **Team Lead**: Dae Hyeon Kim (dhkim1016.kr@gmail.com)
+- **Role**: Research proposal, AI server design, agent implementation (`apps/ai-server/`)
+
+**Key Contributions**
+- Implemented the F1–F5 agentic AI pipeline and rule-based orchestrator (`src/f1–f5.py`, `src/agents/`)
+- Built 3-tier fallback routing across Korean LLMs (`src/routing/`)
+- Evidence verification, risk classification, system prompts, regression tests, deployment (`prompts/`, `tests/`, `infra/deploy/`)
+
+**Skills**: PyTorch, LLM, STT/TTS, OCR, RAG, FastAPI, PostgreSQL, Docker
+
+**Collaboration**
+- Web/app frontend and backend
+- Clinical advisory and ground-truth evaluation
+- Auxiliary APIs (Kakao Map, HIRA)
+- Agent system security
+
+## Workspace Separation
+
+The **Platform team** and the **AI Research team** work in parallel in separate workspaces.
+The boundary policy is defined in [`docs/prd/PRD_neuro-sync.md` §0 Ownership Matrix](./docs/prd/PRD_neuro-sync.md) and [`.github/CODEOWNERS`](./.github/CODEOWNERS), the single source of truth.
 
 ```
 neuro-sync/
 ├── docs/
-│   ├── prd/PRD_neuro-sync.md        Platform 마스터 PRD
-│   ├── todo_plan/PLAN_neuro-sync.md Platform 마스터 PLAN
-│   └── ai/                          🤖 AI Research 워크스페이스
-│       ├── README.md                AI 진입점 + Boundary Contract
-│       ├── PRD_ai.md                AI 도메인 PRD
-│       ├── PLAN_ai.md               AI 팀 계획
-│       ├── AI_API_가이드.md         5종 벤더 가이드
+│   ├── prd/PRD_neuro-sync.md        Platform master PRD
+│   ├── todo_plan/PLAN_neuro-sync.md Platform master plan
+│   └── ai/                          🤖 AI Research workspace
+│       ├── README.md                AI entry point + boundary contract
+│       ├── PRD_ai.md                AI domain PRD
+│       ├── PLAN_ai.md               AI team plan
+│       ├── AI_API_가이드.md         Guide to 5 vendor APIs
 │       ├── orchestration/ prompts/ safety_guard/ stt/ ocr/ eval/
 ├── apps/
-│   ├── api/                         Platform — FastAPI 백엔드 (Auth/DB/WS/Workers)
-│   ├── ai-server/                   🤖 AI — FastAPI AI 서비스 (5개 인터페이스)
-│   ├── mobile/                      Platform — React Native (환자 앱)
-│   └── web/                         Platform — Next.js (의료진 대시보드)
+│   ├── api/                         Platform — FastAPI backend (Auth/DB/WS/Workers)
+│   ├── ai-server/                   🤖 AI — FastAPI AI service (5 interfaces)
+│   ├── mobile/                      Platform — React Native (patient app)
+│   └── web/                         Platform — Next.js (clinician dashboard)
 ├── packages/
-│   └── shared-contracts/            ⚖️ 공유 — Pydantic + TypeScript 인터페이스 스키마
-├── infra/                           Platform — 배포/CI/시크릿
-├── tools/                           공유 dev 스크립트
-├── references/                      원본 자료 (read-only)
-└── .github/CODEOWNERS               자동 리뷰어 할당
+│   └── shared-contracts/            ⚖️ Shared — Pydantic + TypeScript interface schemas
+├── infra/                           Platform — deployment, CI, secrets
+├── tools/                           Shared dev scripts
+├── references/                      Source materials (read-only)
+└── .github/CODEOWNERS               Automatic reviewer assignment
 ```
 
-## 팀별 진입점
+## Entry Points by Team
 
-### Platform 팀
-1. [`docs/prd/PRD_neuro-sync.md`](./docs/prd/PRD_neuro-sync.md) — 마스터 PRD
-2. [`docs/todo_plan/PLAN_neuro-sync.md`](./docs/todo_plan/PLAN_neuro-sync.md) — 마스터 PLAN
+### Platform Team
+1. [`docs/prd/PRD_neuro-sync.md`](./docs/prd/PRD_neuro-sync.md) — master PRD
+2. [`docs/todo_plan/PLAN_neuro-sync.md`](./docs/todo_plan/PLAN_neuro-sync.md) — master plan
 3. `apps/api/`, `apps/mobile/`, `apps/web/`, `infra/`
 
-### AI Research 팀
-1. [`docs/ai/README.md`](./docs/ai/README.md) — AI 워크스페이스 진입점
-2. [`docs/ai/PRD_ai.md`](./docs/ai/PRD_ai.md) — AI 도메인 PRD
-3. [`docs/ai/PLAN_ai.md`](./docs/ai/PLAN_ai.md) — AI 팀 계획
+### AI Research Team
+1. [`docs/ai/README.md`](./docs/ai/README.md) — AI workspace entry point
+2. [`docs/ai/PRD_ai.md`](./docs/ai/PRD_ai.md) — AI domain PRD
+3. [`docs/ai/PLAN_ai.md`](./docs/ai/PLAN_ai.md) — AI team plan
 4. `apps/ai-server/`
 
-## 통신 아키텍처
+## Communication Architecture
 
 ```
-Mobile / Web ──HTTPS──> apps/api ──HTTP(internal)──> apps/ai-server ──> 외부 LLM/STT/OCR
+Mobile / Web ──HTTPS──> apps/api ──HTTP(internal)──> apps/ai-server ──> External LLM/STT/OCR
                               │
-                              ├──> PostgreSQL (Platform 단독 소유)
-                              └──> S3 SSE-KMS (오디오·문서)
+                              ├──> PostgreSQL (owned by Platform only)
+                              └──> S3 SSE-KMS (audio, documents)
 ```
 
-- 모바일/웹은 **Platform API만** 호출 (AI 서버 직접 접근 금지)
-- AI 서버는 **DB 직접 접근 금지** — 결과는 HTTP 응답으로만 반환
-- 5개 AI 인터페이스 스키마는 `packages/shared-contracts/`가 단일 소스
+- Mobile and web call **only the Platform API** (no direct access to the AI server)
+- The AI server has **no direct DB access**; it returns results only as HTTP responses
+- `packages/shared-contracts/` is the single source for the 5 AI interface schemas
 
-## 인터페이스 변경 절차
+## Interface Change Procedure
 
-`packages/shared-contracts/` 변경 시:
-1. CODEOWNERS에 따라 양 팀 리뷰어 자동 할당
-2. [`docs/prd/PRD_neuro-sync.md` §0.3](./docs/prd/PRD_neuro-sync.md) + [`docs/ai/PRD_ai.md` §1](./docs/ai/PRD_ai.md) 동시 갱신
-3. 양 팀 approve 후 머지
-4. `apps/api`·`apps/ai-server`가 버전 업데이트
+When changing `packages/shared-contracts/`:
+1. CODEOWNERS automatically assigns reviewers from both teams
+2. Update [`docs/prd/PRD_neuro-sync.md` §0.3](./docs/prd/PRD_neuro-sync.md) and [`docs/ai/PRD_ai.md` §1](./docs/ai/PRD_ai.md) together
+3. Merge after both teams approve
+4. `apps/api` and `apps/ai-server` update to the new version
 
-## 현재 단계
+## Current Status
 
-**Phase 0 차단 게이트** — 코드 작성 전 (마스터 PLAN 참조). 본 README는 진입 직전 골격.
+**PoC complete (2026.07)**: the F1–F5 pipeline is integrated with the patient app and clinician dashboard, and deployed with Docker.
