@@ -14,7 +14,7 @@
 - Built 3-tier fallback routing across Korean LLMs (`src/routing/`)
 - Evidence verification, risk classification, system prompts, regression tests, deployment (`prompts/`, `tests/`, `infra/deploy/`)
 
-**Skills**: PyTorch, LLM, STT/TTS, OCR, RAG, FastAPI, PostgreSQL, Docker
+**Skills**: LLM, STT/TTS, OCR, RAG, FastAPI, PostgreSQL, Docker
 
 **Collaboration**
 - Web/app frontend and backend
